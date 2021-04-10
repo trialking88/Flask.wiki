@@ -1,0 +1,21 @@
+Um Flask auf Apache2 zum Laufen zu bekommen, muss das Folgende gemacht werden:
+
+1. Das Projekt sollte unter dem Apache Default Ordner /var/www/html abgelegt werden (Evtl mit "sudo mv / /var/www/html" verschieben
+2. Die Apache-Config File unter (sudo nano) /etc/apache2/sites-available/000-default.conf muss geändert werden:
+
+Auskommentieren von:
+    DocumentRoot /var/www/html
+Hinzufügen von:
+    WSGIScriptAlias / /var/www/[NameDesProjektordners]/app.wsgi
+    <Directory /var/www/html/[NameDesProjektordners]>
+        Require all granted
+    </Directory>
+3. libapache2-mod-wsgi-py3 installieren: sudo apt install libapache2-mod-wsgi-py3
+4. Im Projektornder die Datei app.wsgi anlegen:
+    import sys
+    sys.path.insert(0, "var/www/html/web")
+    from [NameDerPyDateiMitFlaskCode bspw. run] import app as application
+5. In der Py-Datei mit Flask-Code die Zeilen auskommentieren:
+    if __name__ == '__main__':
+        app.run()
+6. Apache2 restarten: sudo service apache2 restart
